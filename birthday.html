@@ -1,0 +1,915 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Malkoo 🎀</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+    background:#ffe3ed;
+    padding:12px;
+    font-family:'Quicksand',sans-serif;
+    color:#92284f;
+}
+
+.browser{
+    max-width:1250px;
+    margin:auto;
+    border:2px solid #f48db3;
+    border-radius:18px;
+    overflow:hidden;
+    background:#ffeaf2;
+    box-shadow:0 12px 35px #d66e9b55;
+}
+
+.topbar{
+    height:50px;
+    background:#f9b2ce;
+    display:flex;
+    align-items:center;
+    padding:0 25px;
+    gap:10px;
+}
+
+.dot{width:17px;height:17px;border-radius:50%}
+.red{background:#ff6375}
+.yellow{background:#ffbd48}
+.green{background:#91c96d}
+
+.tab{
+    margin-left:25px;
+    background:#fff3f8;
+    height:43px;
+    padding:12px 25px;
+    border-radius:15px 15px 0 0;
+    font-weight:800;
+    font-size:14px;
+}
+
+.heart-top{margin-left:auto;font-size:27px}
+
+.address{
+    background:#fff8fb;
+    padding:12px 25px;
+    border-bottom:2px solid #f5b0c9;
+    color:#a94a70;
+    font-size:14px;
+}
+
+.gingham{
+    background-color:#ffe8f0;
+    background-image:
+      linear-gradient(90deg,#ffffff55 50%,transparent 50%),
+      linear-gradient(#ffffff55 50%,transparent 50%);
+    background-size:34px 34px;
+}
+
+/* SCREENS */
+
+.screen{
+    display:none;
+    min-height:570px;
+    position:relative;
+    overflow:hidden;
+}
+
+.screen.active{display:flex}
+
+.panel{
+    position:relative;
+    overflow:hidden;
+    border:2px solid #f6a0bd;
+    padding:35px 20px;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    min-width:0;
+}
+
+.left-panel,.right-panel{
+    background-color:#ffe8f0;
+    background-image:
+      linear-gradient(90deg,#ffffff55 50%,transparent 50%),
+      linear-gradient(#ffffff55 50%,transparent 50%);
+    background-size:34px 34px;
+}
+
+/* WELCOME */
+
+#welcomeScreen{
+    justify-content:center;
+    align-items:center;
+}
+
+.welcome-panel{
+    width:100%;
+    min-height:570px;
+    padding:45px 20px;
+}
+
+.bow{
+    font-size:55px;
+    line-height:1;
+    margin-bottom:20px;
+    animation:swing 2s infinite;
+}
+
+@keyframes swing{
+    0%,100%{transform:rotate(-7deg)}
+    50%{transform:rotate(7deg)}
+}
+
+h1{
+    font-size:30px;
+    line-height:1.4;
+    color:#a72b61;
+}
+
+.script{font-family:'Pacifico',cursive}
+
+.subtitle{
+    font-size:15px;
+    color:#ad5679;
+    line-height:1.7;
+    margin:12px;
+}
+
+/* CATS */
+
+.cat{
+    width:190px;
+    max-width:85%;
+    height:auto;
+    filter:drop-shadow(0 5px 4px #c66c8750);
+    animation:bounce 3s infinite ease-in-out;
+}
+
+.cat-large{width:225px}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-7px)}
+}
+
+.message{
+    background:#ffd9e8;
+    border:2px solid #f18bb1;
+    border-radius:23px;
+    padding:20px 15px;
+    margin:12px auto;
+    max-width:430px;
+    font-size:18px;
+    font-weight:800;
+    line-height:1.6;
+}
+
+.btn{
+    border:2px solid #ed76a1;
+    background:#ffe2ed;
+    color:#9e2b59;
+    padding:13px 24px;
+    min-width:120px;
+    border-radius:50px;
+    font-family:inherit;
+    font-weight:800;
+    font-size:15px;
+    cursor:pointer;
+    box-shadow:0 5px 10px #dc7da655;
+    transition:.2s;
+}
+
+.btn:hover{
+    background:#f58bb1;
+    color:white;
+    transform:translateY(-3px) scale(1.04);
+}
+
+.primary{background:#ef72a0;color:white}
+
+.start-btn{
+    margin-top:20px;
+    font-size:19px;
+    padding:15px 40px;
+}
+
+/* DECORATIONS */
+
+.deco{
+    position:absolute;
+    font-size:36px;
+    pointer-events:none;
+}
+
+.bow-left{top:15px;left:15px}
+.bow-right{top:15px;right:15px}
+.heart-left{top:38%;left:5%}
+.heart-right{top:32%;right:5%}
+
+/* QUIZ */
+
+#quizScreen{
+    display:none;
+    grid-template-columns:1fr 1fr;
+}
+
+#quizScreen.active{display:grid}
+
+.quiz-welcome{min-height:570px}
+
+.progress-info{
+    font-size:17px;
+    font-weight:800;
+    margin:5px 0 12px;
+}
+
+.progress{
+    width:75%;
+    height:17px;
+    background:#ffe0eb;
+    border:2px solid #f38caf;
+    border-radius:30px;
+    margin-bottom:22px;
+    overflow:hidden;
+}
+
+.progress-fill{
+    height:100%;
+    width:16.66%;
+    background:#ed72a0;
+    border-radius:30px;
+    transition:.4s;
+}
+
+.question{
+    font-size:25px;
+    font-weight:800;
+    line-height:1.5;
+    margin:8px 0 25px;
+}
+
+.answers{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+    position:relative;
+    z-index:5;
+}
+
+.answer{min-width:125px;font-size:16px}
+
+.quiz-bottom{
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    width:100%;
+    margin-top:30px;
+    gap:8px;
+}
+
+.speech{
+    position:relative;
+    background:#fff4f8;
+    border:2px solid #f18db2;
+    border-radius:50%;
+    padding:18px 24px;
+    max-width:220px;
+    font-family:'Pacifico',cursive;
+    font-size:19px;
+    transform:rotate(-5deg);
+}
+
+.speech:after{
+    content:"";
+    position:absolute;
+    bottom:-12px;
+    left:25px;
+    width:20px;
+    height:20px;
+    background:#fff4f8;
+    border-left:2px solid #f18db2;
+    border-bottom:2px solid #f18db2;
+    transform:rotate(-35deg);
+}
+
+/* BIRTHDAY */
+
+#birthdayScreen{
+    display:none;
+    position:relative;
+    overflow:hidden;
+    text-align:center;
+    padding:35px 20px;
+    min-height:680px;
+    border:2px solid #f48db3;
+    background-color:#ffe8f0;
+    background-image:
+      linear-gradient(90deg,#ffffff55 50%,transparent 50%),
+      linear-gradient(#ffffff55 50%,transparent 50%);
+    background-size:34px 34px;
+}
+
+#birthdayScreen.active{display:block}
+
+.birthday-inner{
+    max-width:850px;
+    margin:auto;
+    position:relative;
+    z-index:2;
+}
+
+.birthday-title{
+    font-family:'Pacifico',cursive;
+    font-size:clamp(45px,7vw,75px);
+    line-height:1.25;
+    color:#a9215e;
+    text-shadow:2px 3px #ffc3d9;
+    margin:15px 0;
+}
+
+.cats-row{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:0;
+    margin:10px auto;
+}
+
+.cats-row .cat{width:160px}
+
+.big-heart{
+    font-size:65px;
+    animation:beat 1s infinite;
+}
+
+@keyframes beat{50%{transform:scale(1.2)}}
+
+.love-message{
+    max-width:620px;
+    margin:20px auto;
+    font-size:18px;
+    font-weight:600;
+    line-height:2;
+    color:#9c3765;
+}
+
+.love-banner{
+    background:#ffd3e3;
+    border-radius:30px;
+    padding:13px;
+    font-size:21px;
+    font-weight:800;
+    margin:20px auto;
+    max-width:420px;
+}
+
+.gifts{font-size:60px;margin:10px}
+
+.footer{
+    text-align:center;
+    background:#fff0f5;
+    padding:15px;
+    color:#b66b8b;
+    font-size:14px;
+}
+
+/* FLOATING HEARTS */
+
+.floating{
+    position:fixed;
+    bottom:-40px;
+    pointer-events:none;
+    z-index:100;
+    animation:float 6s linear forwards;
+}
+
+@keyframes float{
+    to{
+        transform:translateY(-110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media(max-width:700px){
+
+    body{padding:4px}
+
+    .topbar{
+        height:43px;
+        padding:0 10px;
+        gap:6px;
+    }
+
+    .dot{width:11px;height:11px}
+
+    .tab{
+        margin-left:8px;
+        height:36px;
+        padding:10px 12px;
+        font-size:11px;
+    }
+
+    .heart-top{font-size:21px}
+
+    .address{
+        padding:10px;
+        font-size:11px;
+    }
+
+    .screen{min-height:0}
+
+    .welcome-panel{
+        min-height:85vh;
+        padding:35px 15px;
+    }
+
+    .welcome-title{font-size:25px}
+
+    .cat-large{width:190px}
+
+    .message{
+        font-size:15px;
+        padding:15px 12px;
+        width:90%;
+    }
+
+    .start-btn{
+        font-size:17px;
+        padding:13px 35px;
+    }
+
+    .bow{font-size:35px}
+
+    .deco{font-size:25px}
+
+    /* QUIZ STACKED ON MOBILE */
+
+    #quizScreen.active{
+        display:flex;
+        flex-direction:column;
+    }
+
+    .quiz-welcome{
+        min-height:230px;
+        padding:25px 12px;
+    }
+
+    .quiz-welcome h1{font-size:23px}
+
+    .quiz-welcome .cat{
+        font-size:65px!important;
+        width:auto;
+    }
+
+    .quiz-welcome .message{
+        margin:5px auto;
+        padding:10px;
+    }
+
+    .quiz-welcome .subtitle{margin:5px}
+
+    .right-panel{
+        min-height:510px;
+        padding:35px 12px;
+    }
+
+    .progress-info{font-size:15px}
+
+    .progress{width:85%}
+
+    .question{
+        font-size:22px;
+        margin:15px 0 25px;
+        max-width:95%;
+    }
+
+    .answers{
+        gap:10px;
+        width:100%;
+    }
+
+    .answer{
+        min-width:105px;
+        padding:12px 15px;
+        font-size:14px;
+    }
+
+    .quiz-bottom{margin-top:35px}
+
+    .quiz-bottom .cat{width:135px}
+
+    .speech{
+        font-size:15px;
+        padding:15px;
+    }
+
+    /* BIRTHDAY MOBILE */
+
+    #birthdayScreen{
+        min-height:85vh;
+        padding:30px 12px;
+    }
+
+    .birthday-title{
+        font-size:43px;
+        line-height:1.35;
+    }
+
+    .cats-row .cat{width:105px}
+
+    .gifts{font-size:40px}
+
+    .big-heart{font-size:45px}
+
+    .love-message{
+        font-size:14px;
+        line-height:2;
+        padding:0 8px;
+    }
+
+    .love-banner{
+        font-size:17px;
+        padding:13px 8px;
+    }
+
+    #birthdayScreen .btn{
+        font-size:13px;
+        padding:12px 17px;
+    }
+
+    .footer{
+        font-size:11px;
+        padding:12px 5px;
+    }
+}
+
+@media(max-width:360px){
+
+    .welcome-title{font-size:22px}
+    .cat-large{width:165px}
+    .question{font-size:19px}
+    .answer{min-width:95px;font-size:12px}
+    .birthday-title{font-size:36px}
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="browser">
+
+    <div class="topbar">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+        <div class="tab">🎀 ♡ Birthday Wish ♡</div>
+        <div class="heart-top">♡</div>
+    </div>
+
+    <div class="address">
+        🔒 &nbsp; https://happybirthday.malkoo ♡
+    </div>
+
+    <!-- SCREEN 1: WELCOME -->
+
+    <section id="welcomeScreen" class="screen active gingham">
+
+        <div class="panel welcome-panel">
+
+            <span class="deco bow-left">🎀</span>
+            <span class="deco bow-right">🎀</span>
+            <span class="deco heart-left">♡</span>
+            <span class="deco heart-right">💕</span>
+
+            <h1 class="welcome-title">
+                A little quiz before<br>
+                your special day... ♡
+            </h1>
+
+            <svg class="cat cat-large" viewBox="0 0 220 190">
+                <path d="M37 68 L24 12 L78 48 Q110 28 142 48 L196 12 L183 68 Q211 150 110 168 Q9 150 37 68Z" fill="#fffaf6" stroke="#803e4e" stroke-width="5"/>
+                <path d="M38 48 L32 23 L66 54Z" fill="#ffb1c9"/>
+                <path d="M154 54 L188 23 L182 48Z" fill="#ffb1c9"/>
+                <path d="M67 92 Q78 77 90 92 M130 92 Q142 77 153 92" fill="none" stroke="#743b50" stroke-width="6" stroke-linecap="round"/>
+                <path d="M98 106 Q110 118 122 106" fill="none" stroke="#743b50" stroke-width="4" stroke-linecap="round"/>
+                <path d="M103 99 Q110 93 117 99 L110 107Z" fill="#ed7d9e"/>
+                <ellipse cx="62" cy="112" rx="16" ry="8" fill="#ffb4c8"/>
+                <ellipse cx="158" cy="112" rx="16" ry="8" fill="#ffb4c8"/>
+                <path d="M46 138 Q48 115 70 124 Q85 133 79 151Z" fill="#fffaf6" stroke="#803e4e" stroke-width="4"/>
+                <path d="M141 151 Q135 133 151 124 Q174 115 176 138 Q181 153 160 157Z" fill="#fffaf6" stroke="#803e4e" stroke-width="4"/>
+                <path d="M87 42 Q70 5 96 18 Q110 1 122 24 Q140 5 151 27 L130 46Z" fill="#ff9fc0" stroke="#803e4e" stroke-width="3"/>
+            </svg>
+
+            <div class="message">
+                Answer these questions<br>
+                and find out something special... ♡
+            </div>
+
+            <button class="btn primary start-btn" onclick="startQuiz()">
+                Let's Go! &nbsp; →
+            </button>
+
+            <p class="subtitle">Made with endless love for you 💗</p>
+        </div>
+    </section>
+
+
+    <!-- SCREEN 2: QUIZ -->
+
+    <section id="quizScreen" class="screen">
+
+        <div class="panel left-panel quiz-welcome">
+
+            <span class="deco bow-left">🎀</span>
+            <span class="deco bow-right">💕</span>
+
+            <h1 class="script">
+                A little quiz<br>
+                just for you... ♡
+            </h1>
+
+            <div class="cat" style="font-size:100px">😻</div>
+
+            <div class="message">
+                Six little questions,<br>
+                one very special girl! 💗
+            </div>
+
+            <p class="subtitle">Keep smiling, Malkoo! 🎀</p>
+        </div>
+
+        <div class="panel right-panel">
+
+            <span class="deco bow-left">💕</span>
+            <span class="deco bow-right">🎀</span>
+
+            <div class="progress-info" id="counter">
+                Question 1 / 6
+            </div>
+
+            <div class="progress">
+                <div class="progress-fill" id="progress"></div>
+            </div>
+
+            <div class="question" id="question"></div>
+
+            <div class="answers" id="answers"></div>
+
+            <div class="quiz-bottom">
+
+                <svg class="cat" viewBox="0 0 220 180">
+                    <path d="M35 68 L24 12 L78 48 Q110 28 142 48 L196 12 L183 68 Q211 150 110 168 Q9 150 35 68Z" fill="#fffaf6" stroke="#803e4e" stroke-width="5"/>
+                    <path d="M38 48 L32 23 L66 54Z" fill="#ffb1c9"/>
+                    <path d="M154 54 L188 23 L182 48Z" fill="#ffb1c9"/>
+                    <path d="M66 92 Q78 75 90 92 M130 92 Q142 75 154 92" fill="none" stroke="#743b50" stroke-width="6" stroke-linecap="round"/>
+                    <ellipse cx="62" cy="112" rx="16" ry="8" fill="#ffb4c8"/>
+                    <ellipse cx="158" cy="112" rx="16" ry="8" fill="#ffb4c8"/>
+                    <path d="M100 104 Q110 120 120 104" fill="none" stroke="#743b50" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+
+                <div class="speech">
+                    Choose wisely,<br>
+                    Malkoo! ♡
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SCREEN 3: BIRTHDAY -->
+
+    <section id="birthdayScreen">
+
+        <div class="deco bow-left">💕</div>
+        <div class="deco bow-right">🎀</div>
+
+        <div class="birthday-inner">
+
+            <div class="big-heart">💖</div>
+
+            <div class="cats-row">
+                <div class="cat">😻</div>
+                <div>
+                    <div class="gifts">🎁🎀</div>
+                    <div class="cat">😽</div>
+                </div>
+            </div>
+
+            <h1 class="birthday-title">
+                Happy Birthday<br>
+                Malkoo! ♡
+            </h1>
+
+            <div class="love-message">
+                May all your dreams come true, my love... ♡
+                <br>
+                I am so lucky to have you!
+                <br>
+                Keep smiling, my beautiful girl.
+                <br>
+                You deserve all the happiness in this world.
+            </div>
+
+            <div class="love-banner">
+                I LOVE YOU SO MUCH! ♡
+            </div>
+
+            <div class="big-heart">💕</div>
+
+            <button class="btn primary" onclick="celebrate()">
+                Sending you a big hug! 🥰 ♡
+            </button>
+
+            <p class="subtitle">Forever yours, Malkoo 🎀</p>
+        </div>
+    </section>
+
+    <div class="footer">
+        🐾 Made with love, kisses and lots of hugs for Malkoo 🎀
+    </div>
+
+</div>
+
+
+<script>
+
+const questions = [
+
+{
+    text:"Are you the cutest girl? ♡",
+    answers:["Yes! ♡","Obviously! ♡","100% ♡"]
+},
+
+{
+    text:"Do you make me happy? 🥹",
+    answers:["Always ❤️","More than anything","Of course!"]
+},
+
+{
+    text:"How much do you miss me? 🥺",
+    answers:["A little","A LOT! 💕","Every second!"]
+},
+
+{
+    text:"Will you stay with me forever? 💍",
+    answers:["Forever ♡","Pakka! ❤️","Till infinity!"]
+},
+
+{
+    text:"Am I your favourite person? 😚",
+    answers:["Obviously!","My favourite! 💗","No competition!"]
+},
+
+{
+    text:"Do I love u? ❤️",
+    answers:["YES! 💗","NO 🙈"]
+}
+
+];
+
+let current=0;
+
+function startQuiz(){
+
+    document.getElementById("welcomeScreen").classList.remove("active");
+
+    document.getElementById("quizScreen").classList.add("active");
+
+    current=0;
+
+    showQuestion();
+
+    window.scrollTo({top:0,behavior:"smooth"});
+
+}
+
+function showQuestion(){
+
+    const q=questions[current];
+
+    document.getElementById("counter").innerText=
+        `Question ${current+1} / ${questions.length}`;
+
+    document.getElementById("progress").style.width=
+        ((current+1)/questions.length*100)+"%";
+
+    document.getElementById("question").innerText=q.text;
+
+    const answers=document.getElementById("answers");
+
+    answers.innerHTML="";
+
+    q.answers.forEach((answer,index)=>{
+
+        const btn=document.createElement("button");
+
+        btn.className="btn answer";
+
+        btn.innerText=answer;
+
+        if(index===0)btn.classList.add("primary");
+
+        if(current===questions.length-1 && index===1){
+
+            btn.id="noBtn";
+
+            btn.addEventListener("mouseenter",moveNo);
+            btn.addEventListener("click",moveNo);
+            btn.addEventListener("touchstart",moveNo);
+
+        }else{
+
+            btn.onclick=nextQuestion;
+
+        }
+
+        answers.appendChild(btn);
+
+    });
+
+}
+
+function nextQuestion(){
+
+    current++;
+
+    if(current<questions.length){
+        showQuestion();
+    }else{
+        showBirthday();
+    }
+
+}
+
+function moveNo(){
+
+    const btn=document.getElementById("noBtn");
+
+    if(!btn)return;
+
+    btn.style.position="fixed";
+    btn.style.zIndex="500";
+
+    const maxX=window.innerWidth-btn.offsetWidth-15;
+    const maxY=window.innerHeight-btn.offsetHeight-15;
+
+    btn.style.left=Math.max(10,Math.random()*maxX)+"px";
+    btn.style.top=Math.max(10,Math.random()*maxY)+"px";
+
+}
+
+function showBirthday(){
+
+    document.getElementById("quizScreen").classList.remove("active");
+
+    document.getElementById("birthdayScreen").classList.add("active");
+
+    celebrate();
+
+    window.scrollTo({top:0,behavior:"smooth"});
+
+}
+
+function celebrate(){
+
+    const emojis=["💗","💕","💖","🌸","🎀","❤️","✨","🐾"];
+
+    for(let i=0;i<60;i++){
+
+        const item=document.createElement("div");
+
+        item.className="floating";
+
+        item.innerText=emojis[
+            Math.floor(Math.random()*emojis.length)
+        ];
+
+        item.style.left=Math.random()*100+"vw";
+
+        item.style.fontSize=(20+Math.random()*25)+"px";
+
+        item.style.animationDuration=(3+Math.random()*5)+"s";
+
+        document.body.appendChild(item);
+
+        setTimeout(()=>item.remove(),8000);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
